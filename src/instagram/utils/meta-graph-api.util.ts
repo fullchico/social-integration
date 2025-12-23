@@ -59,6 +59,8 @@ export class MetaGraphApiUtil {
     username: string,
     mediaLimit: number,
   ): string {
+    const childrenFields = ['id', 'media_type', 'media_url'].join(',');
+
     const mediaFields = [
       'id',
       'caption',
@@ -68,6 +70,7 @@ export class MetaGraphApiUtil {
       'like_count',
       'comments_count',
       'timestamp',
+      `children{${childrenFields}}`,
     ].join(',');
 
     const profileFields = [

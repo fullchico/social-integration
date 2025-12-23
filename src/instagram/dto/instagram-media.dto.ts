@@ -1,5 +1,26 @@
 import { ApiProperty } from '@nestjs/swagger';
 
+export class InstagramMediaChildDto {
+  @ApiProperty({
+    description: 'ID único do item do carrossel',
+    example: '18069176582385971',
+  })
+  id: string;
+
+  @ApiProperty({
+    description: 'Tipo de mídia do item',
+    enum: ['IMAGE', 'VIDEO'],
+    example: 'IMAGE',
+  })
+  media_type: 'IMAGE' | 'VIDEO';
+
+  @ApiProperty({
+    description: 'URL da mídia do item',
+    example: 'https://scontent.cdninstagram.com/v/...',
+  })
+  media_url: string;
+}
+
 export class InstagramMediaDto {
   @ApiProperty({
     description: 'ID único do post no Instagram',
@@ -52,4 +73,11 @@ export class InstagramMediaDto {
     example: '2025-01-01T12:00:00+0000',
   })
   timestamp: string;
+
+  @ApiProperty({
+    description: 'Itens do carrossel (apenas para CAROUSEL_ALBUM)',
+    type: [InstagramMediaChildDto],
+    required: false,
+  })
+  children?: InstagramMediaChildDto[];
 }

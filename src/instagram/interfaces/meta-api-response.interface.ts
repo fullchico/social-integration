@@ -1,3 +1,9 @@
+export interface MetaMediaChildResponse {
+  id: string;
+  media_type: 'IMAGE' | 'VIDEO';
+  media_url: string;
+}
+
 export interface MetaMediaResponse {
   id: string;
   caption?: string;
@@ -7,6 +13,9 @@ export interface MetaMediaResponse {
   like_count?: number;
   comments_count?: number;
   timestamp: string;
+  children?: {
+    data: MetaMediaChildResponse[];
+  };
 }
 
 export interface MetaBusinessDiscoveryResponse {

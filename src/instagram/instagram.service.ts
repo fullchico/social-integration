@@ -85,6 +85,18 @@ export class InstagramService {
         `✅ Perfil @${username} encontrado - ${businessDiscovery.followers_count} seguidores`,
       );
 
+      const media = (businessDiscovery.media?.data || []).map((item) => ({
+        id: item.id,
+        caption: item.caption,
+        media_type: item.media_type,
+        media_url: item.media_url,
+        permalink: item.permalink,
+        like_count: item.like_count,
+        comments_count: item.comments_count,
+        timestamp: item.timestamp,
+        children: item.children?.data,
+      }));
+
       return {
         username: businessDiscovery.username,
         name: businessDiscovery.name,
@@ -93,7 +105,7 @@ export class InstagramService {
         follows_count: businessDiscovery.follows_count,
         media_count: businessDiscovery.media_count,
         profile_picture_url: businessDiscovery.profile_picture_url,
-        media: businessDiscovery.media?.data || [],
+        media,
       };
     } catch (error) {
       if (error instanceof Error) {
