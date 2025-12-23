@@ -66,6 +66,8 @@ META_API_VERSION=v24.0
 
 ## Compile and run the project
 
+### Executar localmente (sem Docker)
+
 ```bash
 # development
 $ npm run start
@@ -75,6 +77,41 @@ $ npm run start:dev
 
 # production mode
 $ npm run start:prod
+```
+
+### Executar com Docker
+
+#### Produção
+
+```bash
+# Build e executar
+$ docker-compose up -d
+
+# Ver logs
+$ docker-compose logs -f
+
+# Parar
+$ docker-compose down
+```
+
+#### Desenvolvimento (com hot-reload)
+
+```bash
+# Build e executar em modo dev
+$ docker-compose -f docker-compose.dev.yml up
+
+# Parar
+$ docker-compose -f docker-compose.dev.yml down
+```
+
+#### Build manual da imagem
+
+```bash
+# Build da imagem
+$ docker build -t social-integration-api .
+
+# Executar container
+$ docker run -p 3000:3000 --env-file .env social-integration-api
 ```
 
 ## Documentação da API (Swagger)
@@ -151,6 +188,40 @@ src/
 │   └── instagram.module.ts           # Módulo NestJS
 └── app.module.ts                     # Módulo raiz
 ```
+
+## Docker
+
+### Características da Imagem Docker
+
+- **Multi-stage build**: Otimização de tamanho da imagem
+- **Alpine Linux**: Imagem base leve (~50MB final)
+- **Non-root user**: Execução segura como usuário `nestjs`
+- **Health check**: Monitoramento automático da saúde do container
+- **Production-ready**: Apenas dependências de produção
+
+### Arquivos Docker
+
+- `Dockerfile`: Imagem de produção otimizada
+- `docker-compose.yml`: Orquestração para produção
+- `docker-compose.dev.yml`: Ambiente de desenvolvimento com hot-reload
+- `.dockerignore`: Arquivos excluídos do build
+
+### Variáveis de Ambiente no Docker
+
+Todas as variáveis do `.env` são automaticamente carregadas no container:
+- `PORT`: Porta interna do container (padrão: 3000)
+- `HOST`: Interface de rede (padrão: 0.0.0.0)
+- `META_ACCESS_TOKEN`: Token da Meta API
+- `IG_BUSINESS_ACCOUNT_ID`: ID da conta Instagram Business
+- `META_API_VERSION`: Versão da API
+
+### Health Check
+
+O container possui health check configurado que verifica:
+- Intervalo: 30 segundos
+- Timeout: 3 segundos
+- Período de inicialização: 40 segundos
+- Retries: 3 tentativas
 
 ## Run tests
 
