@@ -36,13 +36,23 @@ $ npm install
 Copie o arquivo `.env.example` para `.env` e configure as seguintes variáveis:
 
 ```env
+# Application Configuration
+PORT=3000
+HOST=0.0.0.0
+
+# Meta (Facebook) API Configuration
 META_ACCESS_TOKEN=seu_token_de_acesso_da_meta
 IG_BUSINESS_ACCOUNT_ID=seu_id_de_conta_business_do_instagram
 META_API_VERSION=v24.0
 ```
 
-### Como obter as credenciais:
+### Variáveis de Configuração:
 
+**Aplicação:**
+- **PORT** (opcional): Porta em que o servidor vai rodar (padrão: 3000)
+- **HOST** (opcional): Host/interface de rede (padrão: 0.0.0.0 - aceita conexões de qualquer origem)
+
+**Meta API:**
 1. **META_ACCESS_TOKEN**: Token de acesso da Meta API (Facebook/Instagram)
    - Acesse [Meta for Developers](https://developers.facebook.com/)
    - Crie um app ou use um existente
@@ -51,6 +61,8 @@ META_API_VERSION=v24.0
 2. **IG_BUSINESS_ACCOUNT_ID**: ID da sua conta Instagram Business
    - Pode ser obtido através da Graph API Explorer
    - Ou consultando a documentação da Meta sobre [Business Discovery](https://developers.facebook.com/docs/instagram-api/reference/ig-user/business_discovery)
+
+3. **META_API_VERSION** (opcional): Versão da API da Meta (padrão: v24.0)
 
 ## Compile and run the project
 

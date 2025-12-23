@@ -1,16 +1,13 @@
-import { Controller, Get, Query } from '@nestjs/common';
-import {
-  ApiTags,
-  ApiOperation,
-  ApiResponse,
-  ApiQuery,
-} from '@nestjs/swagger';
+import { Controller, Get, Logger, Query } from '@nestjs/common';
+import { ApiTags, ApiOperation, ApiResponse, ApiQuery } from '@nestjs/swagger';
 import { InstagramService } from './instagram.service';
 import { GetProfileDto, InstagramProfileDto } from './dto';
 
 @ApiTags('instagram')
 @Controller('instagram')
 export class InstagramController {
+  private readonly logger = new Logger(InstagramController.name);
+
   constructor(private readonly instagramService: InstagramService) {}
 
   @Get('profile')
@@ -46,9 +43,19 @@ export class InstagramController {
   async getProfile(
     @Query() query: GetProfileDto,
   ): Promise<InstagramProfileDto> {
-    return this.instagramService.getCreatorProfile(
+    this.logger.log(
+      `📨 GET /instagram/profile - username: ${query.username}, limit: ${query.limit || 15}`,
+    );
+
+    const result = await this.instagramService.getCreatorProfile(
       query.username,
       query.limit || 15,
     );
+
+    this.logger.log(
+      `✅ Resposta enviada - @${result.username} (${result.media.length} posts)`,
+    );
+
+    return result;
   }
 }

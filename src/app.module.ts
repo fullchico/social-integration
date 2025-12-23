@@ -1,7 +1,14 @@
 import { Module } from '@nestjs/common';
+import { ConfigModule } from '@nestjs/config';
 import { InstagramModule } from './instagram/instagram.module';
 
 @Module({
-  imports: [InstagramModule],
+  imports: [
+    ConfigModule.forRoot({
+      isGlobal: true,
+      envFilePath: '.env',
+    }),
+    InstagramModule,
+  ],
 })
 export class AppModule {}
