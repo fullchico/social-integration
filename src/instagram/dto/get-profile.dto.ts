@@ -1,4 +1,5 @@
 import { IsNotEmpty, IsNumber, IsOptional, Max, Min } from 'class-validator';
+import { Type } from 'class-transformer';
 import { ApiProperty } from '@nestjs/swagger';
 
 export class GetProfileDto {
@@ -18,6 +19,7 @@ export class GetProfileDto {
     required: false,
   })
   @IsOptional()
+  @Type(() => Number)
   @IsNumber()
   @Min(1, { message: 'Limite mínimo é 1' })
   @Max(100, { message: 'Limite máximo é 100' })
