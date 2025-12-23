@@ -65,6 +65,20 @@ $ npm run start:dev
 $ npm run start:prod
 ```
 
+## Documentação da API (Swagger)
+
+Após iniciar o servidor, a documentação interativa da API estará disponível em:
+
+```
+http://localhost:3000/api
+```
+
+O Swagger fornece:
+- Documentação completa de todos os endpoints
+- Schemas de request e response
+- Interface interativa para testar os endpoints
+- Exemplos de uso para cada endpoint
+
 ## Endpoints Disponíveis
 
 ### Instagram Business API
